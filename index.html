@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stopando - Educação Digital</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="caderno-container" role="main">
+    <!-- Cabeçalho da folha de caderno -->
+    <header class="cabecalho">
+      <div class="titulo-area">
+        <h1>Stopando</h1>
+        <span class="subtitulo">Educação Digital</span>
+      </div>
+      <div class="controles-topo">
+        <button id="btn-tema" class="btn-icone" type="button" aria-label="Alternar tema claro e escuro" title="Mudar tema">
+          🌓 Tema
+        </button>
+      </div>
+    </header>
+
+    <!-- Barra de status da partida -->
+    <section id="barra-status" class="barra-status escondido" aria-live="polite">
+      <div class="status-item">
+        <span>Rodada:</span>
+        <strong id="texto-rodada">1 / 5</strong>
+      </div>
+      <div class="status-item letra-destaque">
+        <span>Letra:</span>
+        <strong id="texto-letra">S</strong>
+      </div>
+      <div class="status-item">
+        <span>Tempo:</span>
+        <strong id="texto-tempo">45s</strong>
+      </div>
+      <div class="status-item">
+        <span>Pontos:</span>
+        <strong id="texto-pontos">0</strong>
+      </div>
+    </section>
+
+    <!-- Tela Inicial -->
+    <section id="tela-inicio" class="tela-ativa">
+      <div class="quadro-aviso">
+        <h2>Como jogar</h2>
+        <p>Em cada uma das <strong>5 rodadas</strong>, vai cair uma letra do alfabeto.</p>
+        <p>Você precisa montar <strong>3 palavras</strong> de Educação Digital que começam com essa letra, clicando nas sílabas embaralhadas antes que o tempo acabe!</p>
+        <p>Quando terminar as 3 palavras (ou quiser finalizar), aperte o botão <strong>STOP!</strong></p>
+      </div>
+      <button id="btn-iniciar" class="btn-principal" type="button">Começar o Jogo</button>
+    </section>
+
+    <!-- Tela de Jogo (A folha de Stop) -->
+    <section id="tela-jogo" class="escondido">
+      <div id="lista-categorias" class="lista-categorias">
+        <!-- As 3 categorias da rodada aparecem aqui pelo JavaScript -->
+      </div>
+
+      <div class="acoes-rodada">
+        <button id="btn-stop" class="btn-stop" type="button">✋ STOP!</button>
+      </div>
+    </section>
+
+    <!-- Tela de Explicação / Feedback da Rodada -->
+    <section id="tela-feedback" class="escondido" aria-live="polite">
+      <h2 id="titulo-feedback">Resultado da Rodada</h2>
+      <div id="detalhes-feedback" class="detalhes-feedback">
+        <!-- Explicações de cada palavra aparecem aqui -->
+      </div>
+      <button id="btn-proxima" class="btn-principal" type="button">Próxima Rodada</button>
+    </section>
+
+    <!-- Tela Final -->
+    <section id="tela-final" class="escondido" aria-live="polite">
+      <div class="quadro-final">
+        <h2>Fim de Jogo!</h2>
+        <p class="pontuacao-final">Você fez <strong id="pontos-finais">0</strong> de <strong id="pontos-maximos">150</strong> pontos!</p>
+        <p id="mensagem-final" class="mensagem-final"></p>
+      </div>
+      <button id="btn-jogar-novamente" class="btn-principal" type="button">Jogar Novamente</button>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>

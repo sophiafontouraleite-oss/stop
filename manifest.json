@@ -1,0 +1,16 @@
+{
+  "slug": "stopando",
+  "title": "Stopando",
+  "author": "Sophia",
+  "authorClass": "8B",
+  "discipline": "Educação Digital",
+  "grades": ["6º ano", "7º ano", "8º ano", "9º ano"],
+  "tags": ["educação digital", "segurança online", "hardware", "raciocínio rápido", "stop"],
+  "description": "Jogo estilo Stop (Adedonha) de sala de aula onde você monta palavras de Educação Digital usando sílabas embaralhadas antes do tempo acabar.",
+  "instructions": "Em cada rodada, observe a letra sorteada e as 3 categorias. Clique nas sílabas embaralhadas para montar cada palavra e aperte STOP! antes que o relógio zere.",
+  "duration": "2-3 min",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "cover": "cover.svg",
+  "createdAt": "2026-11-30"
+}

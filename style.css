@@ -1,0 +1,319 @@
+/* Variáveis de cores para o tema claro (folha de caderno) */
+:root {
+  --cor-fundo: #e9ecef;
+  --cor-papel: #fffdf7;
+  --cor-linha: #cfe2ff;
+  --cor-margem: #f1948a;
+  --cor-texto: #1e293b;
+  --cor-texto-suave: #475569;
+  --cor-primaria: #2563eb;
+  --cor-primaria-hover: #1d4ed8;
+  --cor-stop: #dc2626;
+  --cor-stop-hover: #b91c1c;
+  --cor-acerto: #16a34a;
+  --cor-erro: #dc2626;
+  --cor-card: #f8fafc;
+  --cor-borda: #cbd5e1;
+  --sombra: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Tema escuro (quadro-negro de sala de aula) */
+[data-theme="dark"] {
+  --cor-fundo: #0f172a;
+  --cor-papel: #1e293b;
+  --cor-linha: #334155;
+  --cor-margem: #991b1b;
+  --cor-texto: #f1f5f9;
+  --cor-texto-suave: #cbd5e1;
+  --cor-primaria: #3b82f6;
+  --cor-primaria-hover: #60a5fa;
+  --cor-stop: #ef4444;
+  --cor-stop-hover: #f87171;
+  --cor-acerto: #22c55e;
+  --cor-erro: #f87171;
+  --cor-card: #0f172a;
+  --cor-borda: #475569;
+  --sombra: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.5;
+  padding: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+}
+
+/* Estilo folha de caderno escolar */
+.caderno-container {
+  width: 100%;
+  max-width: 720px;
+  background-color: var(--cor-papel);
+  background-image: linear-gradient(var(--cor-linha) 1px, transparent 1px);
+  background-size: 100% 32px;
+  border-radius: 12px;
+  border: 2px solid var(--cor-borda);
+  border-left: 6px solid var(--cor-margem);
+  box-shadow: var(--sombra);
+  padding: 20px;
+}
+
+.cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--cor-margem);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  gap: 10px;
+}
+
+.titulo-area h1 {
+  font-size: 1.75rem;
+  color: var(--cor-primaria);
+  letter-spacing: -0.5px;
+}
+
+.subtitulo {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--cor-texto-suave);
+}
+
+/* Todos os botões têm no mínimo 44px de altura e largura para facilitar o toque */
+button {
+  min-height: 44px;
+  min-width: 44px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  padding: 10px 18px;
+  transition: transform 0.1s ease, background-color 0.2s ease;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.btn-icone {
+  background-color: var(--cor-card);
+  color: var(--cor-texto);
+  border: 1px solid var(--cor-borda);
+}
+
+.btn-principal {
+  background-color: var(--cor-primaria);
+  color: #ffffff;
+  width: 100%;
+  margin-top: 16px;
+  font-size: 1.1rem;
+}
+
+.btn-principal:hover {
+  background-color: var(--cor-primaria-hover);
+}
+
+.btn-stop {
+  background-color: var(--cor-stop);
+  color: #ffffff;
+  width: 100%;
+  font-size: 1.25rem;
+  letter-spacing: 1px;
+  margin-top: 12px;
+}
+
+.btn-stop:hover {
+  background-color: var(--cor-stop-hover);
+}
+
+.escondido {
+  display: none !important;
+}
+
+/* Barra superior com rodada, letra, tempo e pontos */
+.barra-status {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  background-color: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.status-item {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+}
+
+.status-item strong {
+  font-size: 1.2rem;
+  color: var(--cor-texto);
+}
+
+.letra-destaque strong {
+  color: var(--cor-primaria);
+  font-size: 1.4rem;
+}
+
+/* Caixas de texto iniciais e finais */
+.quadro-aviso,
+.quadro-final {
+  background-color: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.quadro-aviso h2,
+.quadro-final h2 {
+  margin-bottom: 10px;
+  color: var(--cor-primaria);
+}
+
+.quadro-aviso p {
+  margin-bottom: 8px;
+}
+
+/* Cartões das 3 categorias da rodada */
+.lista-categorias {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.categoria-card {
+  background-color: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.categoria-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  gap: 8px;
+}
+
+.categoria-nome {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--cor-primaria);
+}
+
+.categoria-dica {
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+  margin-bottom: 8px;
+}
+
+/* Área onde a palavra montada aparece */
+.visor-palavra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--cor-papel);
+  border: 2px dashed var(--cor-borda);
+  border-radius: 8px;
+  padding: 6px 10px;
+  min-height: 48px;
+  margin-bottom: 10px;
+}
+
+.palavra-montada {
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--cor-texto);
+}
+
+.btn-limpar {
+  background-color: transparent;
+  color: var(--cor-texto-suave);
+  border: 1px solid var(--cor-borda);
+  padding: 6px 10px;
+  font-size: 0.85rem;
+}
+
+/* Botões com as sílabas embaralhadas */
+.silabas-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn-silaba {
+  background-color: var(--cor-papel);
+  color: var(--cor-texto);
+  border: 2px solid var(--cor-primaria);
+  padding: 8px 14px;
+  font-size: 1rem;
+}
+
+.btn-silaba:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Feedback da rodada */
+.detalhes-feedback {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.item-feedback {
+  background-color: var(--cor-card);
+  border-left: 5px solid var(--cor-borda);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.item-feedback.acerto {
+  border-left-color: var(--cor-acerto);
+}
+
+.item-feedback.erro {
+  border-left-color: var(--cor-erro);
+}
+
+.pontuacao-final {
+  font-size: 1.3rem;
+  margin: 12px 0;
+}
+
+/* Responsividade para telas pequenas */
+@media (max-width: 480px) {
+  .barra-status {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Respeita a preferência do usuário por menos animação */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
